@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f4ef" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="reserve-icon.svg" type="image/svg+xml" />
+  <title>BSHUSHU — бронирования</title>
+  <style>
+    :root{--bg:#f4f3ee;--panel:#fffefa;--ink:#252825;--muted:#858981;--line:#e8e8e0;--green:#315a48;--green2:#e7efe9;--gold:#c18c3d;--red:#ba6153;--blue:#536d88;--shadow:0 10px 34px #2733280b}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}
+    .app{min-height:100vh;display:grid;grid-template-columns:76px 1fr}.rail{background:#eae9e2;display:flex;flex-direction:column;align-items:center;padding:18px 10px;gap:10px}.brand{width:44px;height:44px;background:var(--green);color:#fff;border-radius:15px;display:grid;place-items:center;font-weight:700;font-size:18px;margin-bottom:26px}.navbtn{width:46px;height:46px;border:0;background:transparent;border-radius:14px;color:#747970;font-size:20px}.navbtn.active,.navbtn:hover{background:#fffefa;color:var(--green);box-shadow:var(--shadow)}.rail-spacer{flex:1}.main{padding:24px 30px 26px;max-width:1600px;width:100%;margin:auto}.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}.title{margin-right:auto}.title h1{font-size:25px;line-height:1.15;margin:0 0 5px;font-weight:650;letter-spacing:-.4px}.sub{font-size:13px;color:var(--muted)}.control,.iconbtn{height:44px;border:1px solid var(--line);background:var(--panel);border-radius:13px;padding:0 14px;color:var(--ink)}.control select{border:0;background:transparent;outline:0;min-width:120px}.iconbtn{width:44px;padding:0;font-size:19px}.primary{height:44px;border:0;border-radius:13px;padding:0 17px;background:var(--green);color:white;font-weight:600;box-shadow:0 5px 14px #315a4824}.primary:hover{background:#254738}.content{display:grid;grid-template-columns:minmax(0,1fr) 345px;gap:18px;align-items:start}.panel{background:var(--panel);border:1px solid #e9e8e1;border-radius:19px;box-shadow:var(--shadow)}.panelhead{padding:18px 20px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}.panelhead h2{font-size:16px;margin:0;font-weight:650}.count{font-size:12px;color:var(--muted);margin-left:auto}.seg{display:flex;gap:4px;background:#f1f1eb;padding:4px;border-radius:11px}.seg button{border:0;background:transparent;border-radius:8px;padding:7px 12px;color:#7a7d75;font-size:13px}.seg button.active{background:white;color:var(--green);box-shadow:0 1px 4px #0000000a}.filters{display:flex;gap:8px;padding:12px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}.filter{border:1px solid var(--line);background:white;border-radius:9px;padding:7px 10px;color:#62675f;font-size:12px}.rows{padding:5px 14px 12px}.booking{display:grid;grid-template-columns:76px minmax(150px,1.25fr) 62px minmax(75px,.7fr) 125px 28px;gap:10px;align-items:center;padding:15px 8px;border-bottom:1px solid #efefe9;min-height:83px}.booking:last-child{border:0}.time{font-size:16px;font-weight:650}.duration{font-size:11px;color:var(--muted);margin-top:3px}.guest{font-weight:600}.phone{font-size:12px;color:var(--muted);margin-top:3px}.party{font-weight:600}.tableid{font-size:13px}.room{font-size:11px;color:var(--muted);margin-top:3px}.status{font-size:11px;border-radius:20px;padding:6px 9px;white-space:nowrap;background:var(--green2);color:var(--green);border:0}.status[data-s="Ожидает"]{background:#fff3dd;color:#966a27}.status[data-s="Гость пришёл"]{background:#e6edf5;color:#45617e}.status[data-s="Отменена"]{background:#f8e8e5;color:#a65044}.more{background:transparent;border:0;color:#777;font-size:21px}.empty{text-align:center;color:var(--muted);padding:58px 20px}.rightcol{display:flex;flex-direction:column;gap:16px}.summary{padding:18px 20px}.summary h3{margin:0 0 14px;font-size:15px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:#f5f5f0;border-radius:13px;padding:13px}.metric strong{font-size:22px;display:block}.metric span{font-size:11px;color:var(--muted)}.mapwrap{padding:15px}.maptop{display:flex;align-items:center;margin:1px 3px 12px}.maptop strong{font-size:14px}.maptop select{margin-left:auto;border:1px solid var(--line);background:white;border-radius:8px;padding:6px 8px;font-size:12px}.floor{height:305px;border:1px solid #dcded6;border-radius:14px;position:relative;background-color:#fcfcf8;background-image:linear-gradient(#eceee8 1px,transparent 1px),linear-gradient(90deg,#eceee8 1px,transparent 1px);background-size:34px 34px;overflow:hidden}.table{position:absolute;border:1px solid #d6d9d1;background:#fff;border-radius:12px;min-width:54px;height:47px;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:11px;box-shadow:0 3px 8px #232b2310;transition:.15s}.table small{font-size:9px;color:var(--muted)}.table.busy{background:#f3e8d8;border-color:#e0c89f}.table.arrived{background:#e4ece7;border-color:#b5c9bb}.table.selected{outline:2px solid var(--green);outline-offset:2px}.timebar{padding:15px 18px 18px}.timebarhead{display:flex;justify-content:space-between;font-size:13px;font-weight:600}.timebarhead span:last-child{font-weight:400;color:var(--muted);font-size:12px}.range{width:100%;accent-color:var(--green);margin:14px 0 5px}.hours{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}.legend{display:flex;gap:15px;margin-top:13px;font-size:11px;color:#747970}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ddd;margin-right:5px}.dot.free{background:#98ad9c}.dot.busy{background:#d9ac68}.dot.arr{background:#7d9bb8}.footnote{margin:15px 4px 0;color:#8b8f87;font-size:11px}.modalback{position:fixed;inset:0;background:#17201966;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}.modalback.open{display:flex}.modal{background:var(--panel);width:min(520px,100%);border-radius:20px;padding:22px;box-shadow:0 24px 80px #0003}.modalhead{display:flex;align-items:center;margin-bottom:18px}.modalhead h2{font-size:19px;margin:0}.close{margin-left:auto;border:0;background:#f0f0eb;width:34px;height:34px;border-radius:10px;font-size:19px}.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:#72776f}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:white;padding:10px 11px;outline-color:#75917f}.actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}.secondary{height:42px;padding:0 15px;border:1px solid var(--line);background:white;border-radius:11px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#243d31;color:white;padding:11px 17px;border-radius:12px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.2s;z-index:8}.toast.show{opacity:1}.mobiletabs{display:none}
+    .table{background:#24262d;color:#fff;border-color:#202228}.table small{color:#c8cbd0}.table.round{width:61px;height:61px;min-width:0;border-radius:50%}.table.tall{width:58px;height:91px;min-width:0}.table.busy{background:#c18c3d;border-color:#a77730;color:#fff}.table.arrived{background:#536d88;border-color:#425a73;color:#fff}.dot.free{background:#24262d}.dot.busy{background:#c18c3d}.dot.arr{background:#536d88}
+    .floor{background:#fff}.table{transform:translate(-50%,-50%)}
+    .control input{border:0;background:transparent;outline:0;color:var(--ink)}.authbox{width:min(420px,100%)}.authbox p{color:var(--muted);font-size:13px;margin:7px 0 18px}.autherror{color:#a65044;font-size:12px;min-height:18px;margin-top:9px}.authbox .field{margin-bottom:12px}
+    @media(max-width:1050px){.content{grid-template-columns:1fr}.rightcol{display:grid;grid-template-columns:1fr 1fr}.mapcard{grid-row:span 2}.booking{grid-template-columns:70px minmax(130px,1fr) 55px 80px 115px 24px}}
+    @media(max-width:680px){.app{display:block;padding-bottom:65px}.rail{display:none}.main{padding:16px 12px}.top{gap:8px;margin-bottom:14px}.title{width:100%;margin-bottom:5px}.title h1{font-size:22px}.control{height:40px;padding:0 9px;font-size:12px}.control select{min-width:95px}.primary{height:40px;padding:0 13px;font-size:13px}.iconbtn{height:40px;width:40px}.content{gap:12px}.rightcol{display:flex}.panel{border-radius:15px}.panelhead{padding:14px 13px 11px}.panelhead h2{font-size:15px}.seg button{padding:6px 8px;font-size:12px}.filters{padding:9px 12px;gap:6px}.filter{font-size:11px;padding:6px 8px}.rows{padding:3px 10px 8px}.booking{grid-template-columns:55px minmax(95px,1fr) 42px 65px 26px;gap:6px;padding:13px 2px;min-height:73px}.booking .origin{display:none}.time{font-size:14px}.guest{font-size:13px}.phone{font-size:10px}.party{font-size:12px}.tableid{font-size:11px}.room{font-size:10px}.status{grid-column:2/5;grid-row:2;justify-self:start;padding:4px 8px;font-size:10px}.more{grid-column:5;grid-row:1}.rightcol{gap:12px}.summary{padding:14px}.summary h3{margin-bottom:10px}.metric{padding:10px}.metric strong{font-size:19px}.mapwrap{padding:12px}.floor{height:260px}.maptop{font-size:12px}.timebar{padding:13px}.mobiletabs{position:fixed;bottom:0;left:0;right:0;height:59px;background:#fffefa;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;z-index:3}.mobiletabs button{border:0;background:transparent;color:#72776f;font-size:11px}.mobiletabs button span{display:block;font-size:19px}.footnote{font-size:10px}.form{grid-template-columns:1fr}.field.full{grid-column:auto}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="rail"><div class="brand">B</div><button class="navbtn active" title="Брони">▤</button><button class="navbtn" title="Карта зала">▦</button><button class="navbtn" title="Гости">♙</button><div class="rail-spacer"></div><button class="navbtn" title="Настройки">⚙</button></aside>
+    <main class="main">
+      <header class="top">
+        <div class="title"><h1>Бронирования</h1><div class="sub">Рабочее место хостес · <span id="systemLabel">r_keeper</span></div></div>
+        <label class="control">Ресторан&nbsp; <select id="venueSelect"><option>BSHUSHU</option></select></label>
+        <label class="control">Дата&nbsp; <input id="dateSelect" type="date" /></label>
+        <button class="iconbtn" title="Календарь">▦</button><button class="primary" id="addBtn">＋ Новая бронь</button>
+      </header>
+      <section class="content">
+        <div class="panel">
+          <div class="panelhead"><div class="seg" id="tabs"><button class="active" data-tab="Все">Все</button><button data-tab="Новые">Новые</button><button data-tab="Ожидают">Ожидают</button><button data-tab="Пришли">Пришли</button><button data-tab="Отменены">Отменены</button></div><div class="count" id="bookingCount"></div></div>
+          <div class="filters"><button class="filter" id="roomFilter">Все залы⌄</button><button class="filter" id="searchBtn">⌕ Поиск гостя</button><button class="filter" id="sourceFilter">Все источники⌄</button></div>
+          <div class="rows" id="bookingRows"></div>
+        </div>
+        <div class="rightcol">
+          <section class="panel summary"><h3>Сегодня в ресторане</h3><div class="metrics"><div class="metric"><strong id="metricBookings">0</strong><span>броней на сегодня</span></div><div class="metric"><strong id="metricGuests">0</strong><span>гостей ожидается</span></div><div class="metric"><strong id="metricArrived">0</strong><span>уже пришли</span></div><div class="metric"><strong id="metricTables">0%</strong><span>загрузка зала сейчас</span></div></div></section>
+          <section class="panel mapcard"><div class="mapwrap"><div class="maptop"><strong>Карта зала</strong><select id="hallSelect"><option>Основной зал</option><option>Второй зал</option><option>Терраса</option></select></div><div class="floor" id="floor"></div><div class="legend"><span><i class="dot free"></i>Свободен</span><span><i class="dot busy"></i>Забронирован</span><span><i class="dot arr"></i>Гость пришёл</span></div></div></section>
+          <section class="panel timebar"><div class="timebarhead"><span>Загрузка по времени</span><span id="timeLabel">19:00</span></div><input class="range" id="timeRange" type="range" min="0" max="23" value="19"><div class="hours"><span>10:00</span><span>14:00</span><span>18:00</span><span>22:00</span><span>00:00</span></div></section>
+        </div>
+      </section>
+      <div class="footnote" id="footnote">Демо-прототип · брони пока сохраняются только в этом браузере. Интеграцию с кассой подключим после уточнения версии и доступов.</div>
+    </main>
+  </div>
+  <nav class="mobiletabs"><button><span>▤</span>Брони</button><button><span>▦</span>Зал</button><button><span>♙</span>Гости</button><button><span>⚙</span>Ещё</button></nav>
+  <div class="modalback" id="modal"><div class="modal"><div class="modalhead"><h2>Новая бронь</h2><button class="close" id="closeModal">×</button></div><form id="bookingForm"><div class="form">
+    <div class="field"><label>Имя гостя</label><input name="name" required placeholder="Например, Анна"></div><div class="field"><label>Телефон</label><input name="phone" required placeholder="+7 900 000-00-00"></div>
+    <div class="field"><label>Дата</label><input name="date" type="date" value="2026-12-04" required></div><div class="field"><label>Время</label><input name="time" type="time" value="19:00" required></div>
+    <div class="field"><label>Количество гостей</label><input name="guests" type="number" min="1" max="30" value="2" required></div><div class="field"><label>Стол</label><select name="table"><option>Автоподбор</option><option>№1</option><option>№2</option><option>№3</option><option>№4</option><option>№5</option><option>№6</option><option>№7</option><option>№8</option><option>№9</option><option>№10</option></select></div>
+    <div class="field"><label>Источник</label><select name="source"><option>Звонок</option><option>Сайт</option><option>Яндекс</option><option>Лично</option></select></div><div class="field"><label>Статус</label><select name="status"><option>Подтверждена</option><option>Новая</option></select></div>
+    <div class="field full"><label>Пожелания / заметка</label><textarea name="note" rows="2" placeholder="День рождения, детский стул…"></textarea></div>
+  </div><div class="actions"><button type="button" class="secondary" id="cancelModal">Отмена</button><button class="primary">Сохранить бронь</button></div></form></div></div>
+  <div class="modalback" id="loginGate"><div class="modal authbox"><div class="modalhead"><h2 id="authTitle">Вход для сотрудников</h2></div><p>Используйте рабочую учетную запись BSHUSHU.</p><form id="loginForm"><div class="field"><label>Рабочая почта</label><input name="email" type="email" required autocomplete="username" placeholder="name@restaurant.ru"></div><div class="field"><label>Пароль</label><input name="password" type="password" required autocomplete="current-password"></div><button class="primary" id="authSubmit" type="submit">Войти</button><button class="secondary" id="signupBtn" type="button" style="margin-left:8px">Создать аккаунт</button><div class="autherror" id="loginError"></div></form></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.102.0" crossorigin="anonymous"></script>
+  <script src="supabase-client.js"></script>
+  <script>
+    const venues={
+      'BSHUSHU':{system:'r_keeper',halls:['Первый зал','Второй зал','Третий зал']},'Capito':{system:'r_keeper',halls:['Основной зал','Второй зал','Терраса']},'Smoke Is':{system:'iiko',halls:['Основной зал','Второй зал','Терраса']},'Ribella':{system:'iiko',halls:['Основной зал','Второй зал','Терраса']}
+    };
+    const seed={
+      'BSHUSHU':[
+        {id:1,time:'17:00',name:'Виктория',phone:'+7 963 165-65-65',guests:4,table:'№10',hall:'Первый зал',status:'Подтверждена',source:'Сайт',note:'У окна'},
+        {id:2,time:'19:00',name:'Анастасия Риш',phone:'+7 903 015-84-48',guests:2,table:'№29',hall:'Второй зал',status:'Подтверждена',source:'Яндекс',note:''},
+        {id:3,time:'19:30',name:'Александр',phone:'+7 916 220-10-10',guests:2,table:'№14',hall:'Первый зал',status:'Новая',source:'Звонок',note:'День рождения'},
+        {id:4,time:'20:00',name:'Мария',phone:'+7 985 111-22-33',guests:3,table:'№16',hall:'Первый зал',status:'Гость пришёл',source:'Лично',note:''},
+        {id:5,time:'20:30',name:'Илья',phone:'+7 999 123-45-67',guests:2,table:'№40',hall:'Третий зал',status:'Ожидает',source:'Сайт',note:'Аллергия на орехи'}
+      ],'Capito':[
+        {id:11,time:'12:30',name:'Елена',phone:'+7 916 101-20-30',guests:3,table:'№4',hall:'Основной зал',status:'Подтверждена',source:'Сайт',note:'Детский стул'},
+        {id:12,time:'18:00',name:'Дмитрий',phone:'+7 903 555-44-33',guests:4,table:'№8',hall:'Второй зал',status:'Новая',source:'Звонок',note:''}
+      ],'Smoke Is':[
+        {id:21,time:'18:30',name:'Ольга',phone:'+7 916 333-22-11',guests:2,table:'№3',hall:'Основной зал',status:'Подтверждена',source:'Сайт',note:''}
+      ],'Ribella':[
+        {id:31,time:'19:00',name:'Сергей',phone:'+7 925 777-88-99',guests:6,table:'№9',hall:'Второй зал',status:'Подтверждена',source:'Звонок',note:'Праздник'}
+      ]
+    };
+    const genericTables=Array.from({length:12},(_,i)=>({id:i+1,cap:[2,4,4,2,6,4,2,4,6,3,4,5][i],x:[9,37,67,18,49,78,12,42,72,83,31,59][i],y:[10,13,12,38,39,40,68,70,70,20,83,83][i],shape:i===6||i===8?'round':''}));
+    const bshushuPlans={
+      'Первый зал':[
+        {id:14,cap:2,x:12,y:18,shape:'round'},{id:15,cap:2,x:43,y:18,shape:'round'},
+        {id:10,cap:2,x:12,y:72},{id:11,cap:2,x:24,y:72},{id:12,cap:2,x:36,y:72},{id:13,cap:2,x:48,y:72},
+        {id:16,cap:8,x:78,y:39,shape:'tall'}
+      ],
+      'Второй зал':[
+        {id:34,cap:4,x:15,y:10},{id:33,cap:4,x:15,y:27},{id:35,cap:5,x:45,y:12,shape:'tall'},
+        {id:29,cap:3,x:83,y:12},{id:28,cap:2,x:83,y:31},{id:27,cap:2,x:83,y:49},
+        {id:31,cap:2,x:20,y:54,shape:'round'},{id:32,cap:6,x:48,y:49,shape:'tall'},
+        {id:25,cap:5,x:20,y:78,shape:'round'},{id:26,cap:6,x:77,y:78,shape:'round'}
+      ],
+      'Третий зал':[
+        {id:44,cap:4,x:45,y:17},{id:43,cap:4,x:45,y:34},{id:42,cap:4,x:45,y:51},
+        {id:51,cap:1,x:11,y:51,shape:'round'},{id:50,cap:1,x:11,y:65,shape:'round'},
+        {id:41,cap:4,x:65,y:73,shape:'tall'},{id:40,cap:4,x:84,y:80}
+      ]
+    };
+    const venueSelect=document.getElementById('venueSelect'), hallSelect=document.getElementById('hallSelect'), dateSelect=document.getElementById('dateSelect'); let activeTab='Все',hour=19, searchTerm='';
+    let liveMode=false, offlineMode=false, liveClient=null, liveVenue=null, liveRooms=[], liveTables=[], liveBookings=[], currentUserId=null;
+    const statusToDb={'Новая':'new','Подтверждена':'confirmed','Ожидает':'waiting','Гость пришёл':'arrived','Ушёл':'left','Отменена':'cancelled'};
+    const statusToUi={new:'Новая',confirmed:'Подтверждена',waiting:'Ожидает',arrived:'Гость пришёл',left:'Ушёл',cancelled:'Отменена'};
+    const sourceToDb={'Звонок':'phone','Сайт':'site','Яндекс':'yandex','Лично':'walk_in'};
+    const sourceToUi={phone:'Звонок',site:'Сайт',yandex:'Яндекс',walk_in:'Лично',other:'Другое'};
+    const mirrorKey=id=>`bshushu-offline-${id}`;
+    const queueKey=id=>`bshushu-pending-${id}`;
+    function readPending(){try{return currentUserId?JSON.parse(localStorage.getItem(queueKey(currentUserId))||'[]'):[];}catch{return[];}}
+    function writePending(items){if(currentUserId)localStorage.setItem(queueKey(currentUserId),JSON.stringify(items));updateOfflineNotice();}
+    function updateOfflineNotice(){const el=document.getElementById('footnote');if(!el)return;const pending=readPending();if(!navigator.onLine){el.textContent=`Нет интернета · офлайн-режим${pending.length?` · ожидают синхронизации: ${pending.length}`:''}. Новые брони сохранены на этом планшете.`;}else if(pending.length){el.textContent=`Есть интернет · ожидают синхронизации: ${pending.length}. Проверяю связь с базой…`;}else if(liveMode){el.textContent=offlineMode?'Офлайн-режим · данные сохранены на этом планшете.':'Брони синхронизируются с общей базой. Интеграция с r_keeper подключается отдельно.';}}
+    function saveOfflineMirror(){if(!currentUserId||!liveVenue)return;localStorage.setItem(mirrorKey(currentUserId),JSON.stringify({venue:liveVenue,rooms:liveRooms,tables:liveTables,bookings:liveBookings,date:dateSelect.value,savedAt:Date.now()}));}
+    function loadOfflineMirror(){if(!currentUserId)return false;try{const m=JSON.parse(localStorage.getItem(mirrorKey(currentUserId))||'null');if(!m||!m.venue||!m.rooms||!m.tables)return false;liveVenue=m.venue;liveRooms=m.rooms;liveTables=m.tables;liveBookings=m.date===dateSelect.value?m.bookings:[];offlineMode=true;liveMode=true;document.getElementById('systemLabel').textContent=liveVenue.pos_system;const wanted=hallSelect.value;hallSelect.innerHTML=liveRooms.map(r=>`<option>${esc(r.name)}</option>`).join('');hallSelect.value=liveRooms.some(r=>r.name===wanted)?wanted:(liveRooms[0]?.name||'');document.getElementById('loginGate').classList.remove('open');document.getElementById('loginError').textContent='';updateOfflineNotice();render();return true;}catch{return false;}}
+    function isoToday(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+    dateSelect.value=isoToday();
+    function getBookings(v=venueSelect.value){if(liveMode)return liveBookings;const key='reserve-demo-'+v;const saved=localStorage.getItem(key);return saved?JSON.parse(saved):seed[v].map(x=>({...x}));}
+    function saveBookings(list){if(liveMode){liveBookings=list;return;}localStorage.setItem('reserve-demo-'+venueSelect.value,JSON.stringify(list));}
+    function mapReservation(row){const room=liveRooms.find(x=>x.id===row.room_id),table=liveTables.find(x=>x.id===row.table_id);return {id:row.id,time:String(row.starts_at).slice(11,16),date:String(row.starts_at).slice(0,10),name:row.guest_name,phone:row.guest_phone,guests:row.party_size,table:table?`№${table.table_number}`:'Автоподбор',tableId:row.table_id,hall:room?.name||'Зал',roomId:row.room_id,status:statusToUi[row.status]||'Новая',source:sourceToUi[row.source]||'Другое',note:row.guest_note||'',duration:row.duration_minutes||120};}
+    async function loadLiveData(){
+      if(!liveClient||!liveVenue)return;
+      const date=dateSelect.value||isoToday();
+      const [roomResult, reservationResult]=await Promise.all([
+        liveClient.schema('bshushu_booking').from('rooms').select('id,slug,name,sort_order').eq('venue_id',liveVenue.id).order('sort_order'),
+        liveClient.schema('bshushu_booking').from('reservations').select('*').eq('venue_id',liveVenue.id).gte('starts_at',`${date} 00:00:00`).lt('starts_at',`${date} 23:59:59`).order('starts_at')
+      ]);
+      if(roomResult.error||reservationResult.error)throw roomResult.error||reservationResult.error;
+      liveRooms=roomResult.data||[];
+      const tableResult=liveRooms.length?await liveClient.schema('bshushu_booking').from('restaurant_tables').select('*').in('room_id',liveRooms.map(r=>r.id)):({data:[],error:null});
+      if(tableResult.error)throw tableResult.error;
+      liveTables=(tableResult.data||[]).map(t=>({id:t.id,number:t.table_number,cap:t.max_capacity,min:t.min_capacity,x:Number(t.position_x),y:Number(t.position_y),shape:t.shape,roomId:t.room_id}));
+      liveBookings=(reservationResult.data||[]).map(mapReservation);
+      offlineMode=false;
+      saveOfflineMirror();
+      const wanted=hallSelect.value;
+      hallSelect.innerHTML=liveRooms.map(r=>`<option>${esc(r.name)}</option>`).join('');
+      hallSelect.value=liveRooms.some(r=>r.name===wanted)?wanted:(liveRooms[0]?.name||'');
+      render();
+      updateOfflineNotice();
+    }
+    async function startLiveApp(){
+      liveMode=true;
+      document.getElementById('loginGate').classList.add('open');
+      document.getElementById('footnote').textContent='Подключено к защищённой базе BSHUSHU. Войдите в рабочую учетную запись.';
+      if(!window.supabase?.createClient||!window.BSHUSHU_CONFIG?.publishableKey){document.getElementById('loginError').textContent='Не удалось загрузить соединение с базой.';return;}
+      liveClient=window.supabase.createClient(window.BSHUSHU_CONFIG.url,window.BSHUSHU_CONFIG.publishableKey);
+      const {data:{session}}=await liveClient.auth.getSession();
+      if(session){currentUserId=session.user.id;if(!navigator.onLine&&loadOfflineMirror())return;await finishLogin();}
+    }
+    async function finishLogin(){
+      document.getElementById('loginError').textContent='Загружаю брони…';
+      const {data:{session}}=await liveClient.auth.getSession();
+      currentUserId=session?.user?.id||currentUserId;
+      if(!navigator.onLine&&loadOfflineMirror())return;
+      try{
+        const {data:venue,error}=await liveClient.schema('bshushu_booking').from('venues').select('id,name,pos_system').eq('slug','bshushu').single();
+        if(error||!venue){if(!navigator.onLine&&loadOfflineMirror())return;document.getElementById('loginError').textContent='Для этой учетной записи ещё не открыт доступ к BSHUSHU. Попросите администратора подключить пользователя.';if(navigator.onLine)await liveClient.auth.signOut();return;}
+        liveVenue=venue;document.getElementById('systemLabel').textContent=venue.pos_system;
+        await loadLiveData();document.getElementById('loginGate').classList.remove('open');document.getElementById('loginError').textContent='';
+        if(window.bshushuRefreshTimer)clearInterval(window.bshushuRefreshTimer);window.bshushuRefreshTimer=setInterval(()=>{if(navigator.onLine)syncPending().then(()=>loadLiveData()).catch(()=>{});},20000);
+      }catch(err){if(!navigator.onLine&&loadOfflineMirror())return;document.getElementById('loginError').textContent='Не удалось загрузить брони. Проверьте соединение и доступы.';}
+    }
+    async function syncPending(){
+      if(!navigator.onLine||!liveClient||!liveVenue||!currentUserId)return;
+      let queue=readPending();if(!queue.length){updateOfflineNotice();return;}
+      const remaining=[];
+      for(const op of queue){
+        let result;
+        if(op.kind==='insert')result=await liveClient.schema('bshushu_booking').from('reservations').upsert(op.payload,{onConflict:'id',ignoreDuplicates:true});
+        else result=await liveClient.schema('bshushu_booking').from('reservations').update(op.patch).eq('id',op.id);
+        if(result.error){op.error=result.error.code==='23P01'?'Конфликт столов: проверьте бронь вручную после синхронизации.':result.error.message;remaining.push(op);}
+      }
+      writePending(remaining);
+      if(remaining.length)toast(`Не удалось синхронизировать ${remaining.length} бронь/изменение`);
+      else {offlineMode=false;toast('Офлайн-изменения синхронизированы');}
+    }
+    window.addEventListener('online',()=>{updateOfflineNotice();syncPending().then(()=>liveMode&&loadLiveData()).catch(()=>updateOfflineNotice());});
+    window.addEventListener('offline',updateOfflineNotice);
+    function statusGroup(s){return s==='Новая'?'Новые':s==='Гость пришёл'?'Пришли':s==='Отменена'?'Отменены':'Ожидают';}
+    function render(){document.getElementById('systemLabel').textContent=venues[venueSelect.value].system;const selectedHall=hallSelect.value;hallSelect.innerHTML=venues[venueSelect.value].halls.map(x=>`<option>${x}</option>`).join('');hallSelect.value=venues[venueSelect.value].halls.includes(selectedHall)?selectedHall:venues[venueSelect.value].halls[0];
+      const list=getBookings().filter(b=>b.hall===hallSelect.value||!b.hall).filter(b=>activeTab==='Все'||statusGroup(b.status)===activeTab).filter(b=>(b.name+' '+b.phone).toLowerCase().includes(searchTerm.toLowerCase())).sort((a,b)=>a.time.localeCompare(b.time));
+      document.getElementById('bookingCount').textContent=`${list.length} ${plural(list.length,['бронь','брони','броней'])}`;
+      const rows=document.getElementById('bookingRows');rows.innerHTML=list.length?list.map(b=>`<article class="booking"><div><div class="time">${b.time}</div><div class="duration">на ${Math.round((b.duration||120)/60)} ч</div></div><div><div class="guest">${esc(b.name)}</div><div class="phone">${esc(b.phone)}</div></div><div class="party">${b.guests} чел.</div><div class="tableid">${esc(b.table)}<div class="room">${esc(b.hall||'Зал')}</div></div><select class="status" data-s="${esc(b.status)}" data-id="${b.id}" aria-label="Статус брони">${['Новая','Подтверждена','Ожидает','Гость пришёл','Ушёл','Отменена'].map(s=>`<option ${s===b.status?'selected':''}>${s}</option>`).join('')}</select><button class="more" data-edit="${b.id}" title="Редактировать">⋯</button></article>`).join(''):'<div class="empty">Нет броней в этом разделе</div>';
+      rows.querySelectorAll('.status').forEach(el=>el.addEventListener('change',async()=>{let all=getBookings();let b=all.find(x=>x.id==el.dataset.id);if(!b)return;const next=el.value;const patch={status:statusToDb[next],updated_at:new Date().toISOString()};if(liveMode&&!navigator.onLine){const q=readPending();const pendingInsert=q.find(x=>x.kind==='insert'&&x.payload.id===b.id);if(pendingInsert)Object.assign(pendingInsert.payload,patch);else q.push({kind:'update',id:b.id,patch});writePending(q);}else if(liveMode){const {error}=await liveClient.schema('bshushu_booking').from('reservations').update(patch).eq('id',b.id);if(error){toast('Не удалось изменить статус');return;}}b.status=next;saveBookings(all);if(liveMode)saveOfflineMirror();render();toast('Статус брони обновлён');}));
+      rows.querySelectorAll('[data-edit]').forEach(el=>el.addEventListener('click',async()=>{let b=getBookings().find(x=>x.id==el.dataset.edit);if(b){const next=prompt(`Бронь ${b.name}\nСтол (например №14):`,b.table);if(next!==null){if(liveMode){const number=parseInt(next.replace(/\D/g,''));const t=liveTables.find(x=>x.number===number&&x.roomId===b.roomId);const patch={table_id:t?.id||null,updated_at:new Date().toISOString()};if(!navigator.onLine){const q=readPending();const pendingInsert=q.find(x=>x.kind==='insert'&&x.payload.id===b.id);if(pendingInsert)Object.assign(pendingInsert.payload,patch);else q.push({kind:'update',id:b.id,patch});writePending(q);}else{const {error}=await liveClient.schema('bshushu_booking').from('reservations').update(patch).eq('id',b.id);if(error){toast('Не удалось изменить стол');return;}}b.table=t?`№${t.number}`:'Автоподбор';b.tableId=t?.id||null;}else b.table=next;let all=getBookings();all=all.map(x=>x.id===b.id?b:x);saveBookings(all);render();}}}));
+      const all=getBookings(), guests=all.filter(x=>x.status!=='Отменена'&&x.status!=='Ушёл').reduce((n,x)=>n+Number(x.guests),0), arrived=all.filter(x=>x.status==='Гость пришёл').length;
+      const tableCount=liveMode?liveTables.filter(t=>liveRooms.find(r=>r.name===hallSelect.value)?.id===t.roomId).length:(bshushuPlans[hallSelect.value]||[]).length;
+      document.getElementById('metricBookings').textContent=all.filter(x=>x.status!=='Отменена'&&x.status!=='Ушёл').length;document.getElementById('metricGuests').textContent=guests;document.getElementById('metricArrived').textContent=arrived;document.getElementById('metricTables').textContent=tableCount?Math.min(100,Math.round(all.filter(x=>Math.abs(Number(x.time.slice(0,2))-hour)<2&&x.status!=='Отменена').length/tableCount*100))+'%':'0%';
+      document.getElementById('timeLabel').textContent=String(hour).padStart(2,'0')+':00';renderFloor();
+    }
+    function renderFloor(){const floor=document.getElementById('floor'), all=getBookings().filter(b=>b.hall===hallSelect.value);const plan=liveMode?liveTables.filter(t=>liveRooms.find(r=>r.name===hallSelect.value)?.id===t.roomId):bshushuPlans[hallSelect.value];floor.innerHTML=(plan||[]).map(t=>{const number=t.number??t.id;const b=all.find(x=>parseInt(x.table.replace(/\D/g,''))===number&&Math.abs(parseInt(x.time)-hour)<2&&x.status!=='Отменена'&&x.status!=='Ушёл');let cls=b?(b.status==='Гость пришёл'?'arrived':'busy'):'';const shape=t.shape==='circle'?'round':t.shape;return `<button class="table ${cls} ${shape||''}" style="left:${t.x}%;top:${t.y}%" title="Стол №${number}, ${t.cap===1?'1 гость':`до ${t.cap} гостей`}" data-table="${number}"><small>№${number}</small>${b?esc(b.name.split(' ')[0]):`1-${t.cap}`}</button>`}).join('');floor.querySelectorAll('.table').forEach(el=>el.onclick=()=>{floor.querySelectorAll('.table').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');toast(`Стол №${el.dataset.table} · ${el.classList.contains('busy')||el.classList.contains('arrived')?'есть бронь':'свободен'} на ${String(hour).padStart(2,'0')}:00`);});}
+    function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}function plural(n,w){return n%10===1&&n%100!==11?w[0]:n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?w[1]:w[2];}
+    function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800);}
+    const modal=document.getElementById('modal');function getCurrentPlan(){return liveMode?liveTables.filter(t=>liveRooms.find(r=>r.name===hallSelect.value)?.id===t.roomId):bshushuPlans[hallSelect.value];}function openModal(){const plan=getCurrentPlan()||[];const tableField=document.querySelector('[name="table"]');tableField.innerHTML='<option>Автоподбор</option>'+plan.map(t=>`<option>№${t.number??t.id}</option>`).join('');document.querySelector('[name="date"]').value=dateSelect.value||isoToday();modal.classList.add('open')}function closeModal(){modal.classList.remove('open')}
+    document.getElementById('addBtn').onclick=openModal;document.getElementById('closeModal').onclick=closeModal;document.getElementById('cancelModal').onclick=closeModal;modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+    document.getElementById('bookingForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target);const table=f.get('table')==='Автоподбор'?'Автоподбор':f.get('table');const b={id:Date.now(),time:f.get('time'),name:f.get('name'),phone:f.get('phone'),guests:Number(f.get('guests')),table,hall:hallSelect.value,status:f.get('status'),source:f.get('source'),note:f.get('note')};if(liveMode){const room=liveRooms.find(r=>r.name===hallSelect.value);const number=parseInt(String(table).replace(/\D/g,''));const selectedTable=liveTables.find(t=>t.number===number&&t.roomId===room?.id);const payload={id:crypto.randomUUID(),venue_id:liveVenue.id,room_id:room?.id,table_id:selectedTable?.id||null,starts_at:`${f.get('date')} ${f.get('time')}:00`,duration_minutes:120,guest_name:b.name,guest_phone:b.phone,party_size:b.guests,status:statusToDb[f.get('status')],source:sourceToDb[f.get('source')]||'other',guest_note:b.note,created_by:currentUserId,sync_status:'pending'};if(!navigator.onLine){const q=readPending();q.push({kind:'insert',payload});writePending(q);liveBookings.unshift(mapReservation(payload));saveOfflineMirror();closeModal();e.target.reset();render();toast('Сохранено на планшете · ждёт интернета');return;}const {error}=await liveClient.schema('bshushu_booking').from('reservations').insert(payload);if(error){toast(error.code==='23P01'?'Стол занят в это время':'Не удалось сохранить бронь');return;}closeModal();e.target.reset();await loadLiveData();toast('Бронь сохранена');return;}const all=getBookings();all.push(b);saveBookings(all);closeModal();e.target.reset();render();toast('Бронь сохранена в демо');});
+    document.getElementById('tabs').addEventListener('click',e=>{if(e.target.tagName==='BUTTON'){activeTab=e.target.dataset.tab;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b===e.target));render();}});
+    venueSelect.onchange=()=>{activeTab='Все';document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab==='Все'));hallSelect.value=venues[venueSelect.value].halls[0];render();};hallSelect.onchange=render;
+    document.getElementById('timeRange').oninput=e=>{hour=Number(e.target.value);render();};document.getElementById('searchBtn').onclick=()=>{const q=prompt('Введите имя или телефон гостя:',searchTerm);if(q!==null){searchTerm=q;render();}};document.getElementById('roomFilter').onclick=()=>{hallSelect.selectedIndex=(hallSelect.selectedIndex+1)%hallSelect.options.length;render();};document.getElementById('sourceFilter').onclick=()=>toast('Фильтр источника добавим в следующем проходе');
+    render();
+    let signupMode=false;document.getElementById('signupBtn').addEventListener('click',()=>{signupMode=!signupMode;document.getElementById('authTitle').textContent=signupMode?'Создание учетной записи':'Вход для сотрудников';document.getElementById('authSubmit').textContent=signupMode?'Зарегистрироваться':'Войти';document.getElementById('signupBtn').textContent=signupMode?'Уже есть аккаунт? Войти':'Создать аккаунт';document.getElementById('loginError').textContent='';});
+    document.getElementById('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!liveClient)return;const f=new FormData(e.target);if(signupMode){const {error}=await liveClient.auth.signUp({email:f.get('email'),password:f.get('password'),options:{emailRedirectTo:window.location.origin}});if(error){const message=String(error.message||'').toLowerCase();document.getElementById('loginError').textContent=error.status===429||message.includes('after 31 seconds')||message.includes('rate limit')?'Письмо с подтверждением уже отправлялось. Проверьте входящие и «Спам»; попробуйте снова не раньше чем через минуту.':message.includes('already registered')?'Для этой почты аккаунт уже создан. Переключитесь на «Войти» или проверьте письмо для подтверждения.':'Не удалось создать аккаунт: '+(error.message||'проверьте почту и пароль.');return;}document.getElementById('loginError').textContent='Аккаунт создан. Откройте письмо для подтверждения, затем войдите. Если письма нет, проверьте папку «Спам».';return;}const {error}=await liveClient.auth.signInWithPassword({email:f.get('email'),password:f.get('password')});if(error){const message=String(error.message||'').toLowerCase();document.getElementById('loginError').textContent=message.includes('email not confirmed')?'Подтвердите почту по ссылке из письма, затем войдите.':'Не удалось войти. Проверьте почту и пароль.';return;}await finishLogin();});
+    document.querySelector('.navbtn[title="Настройки"]').addEventListener('click',async()=>{if(liveMode&&liveClient){await liveClient.auth.signOut();if(window.bshushuRefreshTimer)clearInterval(window.bshushuRefreshTimer);liveBookings=[];liveVenue=null;document.getElementById('loginGate').classList.add('open');document.getElementById('loginError').textContent='Вы вышли из приложения.';}});
+    dateSelect.addEventListener('change',()=>liveMode?loadLiveData().catch(()=>toast('Не удалось загрузить выбранную дату')):render());
+    if(location.protocol.startsWith('http')&&!location.hostname.includes('localhost'))startLiveApp();
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  </script>
+</body>
+</html>
